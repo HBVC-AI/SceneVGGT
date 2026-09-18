@@ -31,19 +31,13 @@ echo "scene: ${SCENE}, ${SEQ}"
 
 mkdir -p "$OUTDIR"
 
-#running profiler
-bash ./eval_icip/run_profile_7scenes.sh "${OUTDIR}" "${SCENE}" "${SEQ}" ${STEP} ${LIMIT_OURS}
-
 #generating est pcd
 python demo.py --save-vis --save-poses --rgb-folder=${RGB_PATH} --depth-folder=${DEPTH_PATH} --rgb-pattern="${RGB_PATTERN}" --depth-pattern="${DEPTH_PATTERN}" --vis-path="${EST_PCD}" --w2c-path="${EST_W2C}" --c2w-path="${EST_C2W}" --lidar-far-plane=10.0 --num-of-imgs-to-use=${LIMIT_OURS} --step=${STEP}
 
 #generating gt pcd
-#python eval_icip/generate_7scenes_pcd.py "${POSE_PATH}" "${GT_PCD}" --vis
 python eval_icip/generate_7scenes_pcd.py "${POSE_PATH}" "${GT_PCD}" --limit=${LIMIT} --step=${STEP}
-#python eval_icip/generate_7scenes_pcd.py "${POSE_PATH}" "${GT_PCD}" --limit=${LIMIT} --step=${STEP} --vis
 
 #chamfer distance
-#python eval_icip/pcd_chamfer.py "${EST_PCD}" "${GT_PCD}" "${EST_C2W}" "${POSE_PATH}" --input="${DATASET_CODE}" --vis > "${CHAMFER}"
 python eval_icip/pcd_chamfer.py "${EST_PCD}" "${GT_PCD}" "${EST_C2W}" "${POSE_PATH}" --input="${DATASET_CODE}" > "${CHAMFER}"
 
 #ape
