@@ -66,7 +66,7 @@ Please download VGG-T model from [here](https://huggingface.co/facebook/VGGT-1B/
 
 
 ### Evaluation codes
-Coming soon.
+See eval_7scenes_icip.sh and eval_icip folder for the pose evaluation codes. 
 
 ## Citation
 
