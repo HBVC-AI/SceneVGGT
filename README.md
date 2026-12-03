@@ -24,8 +24,8 @@
 
 **SceneVGGT** is a spatio-temporal 3D scene understanding framework that combines SLAM with semantic mapping for autonomous and assistive navigation.
 It supports online, real-time processing of streamed data (e.g., from an iPhone Pro).
-The pipeline’s GPU memory usage remains under 17 GB, irrespectively of the length of the input sequence and achieves competitive point-cloud performance on the
-ScanNet++ benchmark. Overall, SceneVGGT ensures robust semantic identification and is fast enough to support interactive assistive navigation with audio feedback.
+The pipeline's GPU memory usage remains approximately 17 GB, regardless of the input sequence length (with the window size adjusted to the available VRAM). 
+SceneVGGT achieves competitive point-cloud performance on the ScanNet++ benchmark. Overall, SceneVGGT ensures robust semantic identification and is fast enough to support interactive assistive navigation.
 
 ## News
 - **[2026/4/30] Paper accepted for the IEEE ICIP 2026 conference.**
@@ -43,6 +43,14 @@ SceneVGGT enables temporally coherent 3D semantic mapping by lifting 2D instance
   <img src="assets/change.gif" width="45%" />
 </p>
 
+> [!IMPORTANT]
+> **The window size is NOT the input sequence length.**
+> GPU memory usage is independent of the total sequence length.
+> **Adjust the window size and the number of keyframes to your available VRAM.**
+>
+> We recommend a window size of **10 frames with 3–10 keyframes**.
+> With 10 frames and 10 keyframes, SLAM requires approximately **15 GB VRAM**, and the full semantic pipeline requires approximately **17 GB VRAM**.
+> GPUs with more VRAM than 24/32 GB may accommodate larger window sizes and respectively also more keyframes.
 ### Installation
 
 1. Clone SceneVGGT
@@ -72,13 +80,15 @@ See eval_7scenes_icip.sh and eval_icip folder for the pose evaluation codes.
 
 If you find this project helpful, please consider citing the following paper:
 ```
-@misc{scenevggt,
-      title={SceneVGGT: VGGT-based online 3D semantic SLAM for indoor scene understanding and navigation}, 
-      author={Anna Gelencsér-Horváth and Gergely Dinya and Dorka Boglárka Erős and Péter Halász and Islam Muhammad Muqsit and Kristóf Karacs},
-      year={2026},
-      eprint={2602.15899},
-      archivePrefix={arXiv},
-      primaryClass={cs.RO},
-      url={https://arxiv.org/abs/2602.15899}, 
+
+@INPROCEEDINGS{scenevggticip,
+  author = {Gelencsér-Horváth*, Anna and Dinya*, Gergely and Erős, Dorka Boglárka and Halász, Péter and Islam, Muhammad Muqsit and Karacs, Kristóf},
+  booktitle = {2026 IEEE International Conference on Image Processing (ICIP)},
+  title = {SceneVGGT: VGGT-Based Online 3D Semantic SLAM for Indoor Scene Understanding and Navigation},
+  year = {2026},
+  usera = {5},
+  pages = {1--6},
+  doi = {10.1109/ICIP61757.2026.11630194},
+  note = {\emph{*Equal contribution.}}
 }
 ```
