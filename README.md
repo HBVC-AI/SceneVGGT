@@ -2,7 +2,7 @@
   <h1>SceneVGGT: VGGT-based online 3D semantic SLAM for indoor scene understanding and navigation</h1>
 
   <p>
-    <a href="https://arxiv.org/user/">Paper</a>
+    <a href="https://arxiv.org/abs/2602.15899">Paper</a>
   </p>
 
   <p>
